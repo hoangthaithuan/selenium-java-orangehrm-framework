@@ -118,7 +118,7 @@ public class BasePage {
     }
     // interact with element
     protected WebElement getElement(WebDriver driver, String locator) {
-        return driver.findElement(getByLocator(locator));
+        return driver.findElement(getByXpath(locator));
     }
 
     protected List<WebElement> getListElement(WebDriver driver, String locator) {

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="OrangeHRM Automation Testing">
+
+    <parameter name="appUrl" value="https://opensource-demo.orangehrmlive.com"></parameter>
+
+    <test name="Run on Firefox browser">
+        <parameter name="browser" value="Firefox" />
+        <classes>
+            <class name="orange.users.Level03_Multiple_Browser" />
+        </classes>
+    </test>
+
+    <test name="Run on Chrome browser">
+        <parameter name="browser" value="Chrome" />
+        <classes>
+            <class name="orange.users.Level03_Multiple_Browser" />
+        </classes>
+    </test>
+
+    <test name="Run on Edge browser">
+        <parameter name="browser" value="Edge" />
+        <classes>
+            <class name="orange.users.Level03_Multiple_Browser" />
+        </classes>
+    </test>
+
+</suite> <!-- Suite -->
