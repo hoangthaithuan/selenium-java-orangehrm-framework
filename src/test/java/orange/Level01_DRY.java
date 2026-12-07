@@ -1,4 +1,4 @@
-package orange.users;
+package orange;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;

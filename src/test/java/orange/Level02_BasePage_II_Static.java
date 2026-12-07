@@ -1,4 +1,4 @@
-package orange.users;
+package orange;
 
 import core.BasePage;
 import org.openqa.selenium.By;
