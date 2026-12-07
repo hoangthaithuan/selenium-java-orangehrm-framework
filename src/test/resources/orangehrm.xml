@@ -7,7 +7,7 @@
     <test name="Run on Firefox browser">
         <parameter name="browser" value="Firefox" />
         <classes>
-            <class name="orange.Level03_Multiple_Browser" />
+            <class name="orange.Level04_Page_Object" />
         </classes>
     </test>
 

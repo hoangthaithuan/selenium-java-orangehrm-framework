@@ -1,19 +1,27 @@
 package pageObjects;
 
-public class PersonalDetailPO {
-    public String getFirstNameValue() {
-        return null;
-    }
+import core.BasePage;
+import org.openqa.selenium.WebDriver;
+import pageUIs.PersonalDetailPageUI;
 
-    public String getMiddleNameValue() {
-        return null;
+public class PersonalDetailPO extends BasePage {
+    private WebDriver driver;
+
+    public PersonalDetailPO(WebDriver driver) {
+        this.driver = driver;
+    }
+    public String getFirstNameValue() {
+        waitForElementVisible(driver, PersonalDetailPageUI.FIRST_NAME_TEXTBOX);
+        return getElementDOMProperty(driver, PersonalDetailPageUI.FIRST_NAME_TEXTBOX, "value");
     }
 
     public String getLastNameValue() {
-        return null;
+        waitForElementVisible(driver, PersonalDetailPageUI.LAST_NAME_TEXTBOX);
+        return getElementDOMProperty(driver, PersonalDetailPageUI.LAST_NAME_TEXTBOX, "value");
     }
 
     public String getEmployeeIDValue() {
-        return null;
+        waitForElementVisible(driver, PersonalDetailPageUI.EMPLOYEE_ID_TEXTBOX);
+        return getElementDOMProperty(driver, PersonalDetailPageUI.EMPLOYEE_ID_TEXTBOX, "value");
     }
 }

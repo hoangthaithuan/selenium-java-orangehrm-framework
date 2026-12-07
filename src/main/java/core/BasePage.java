@@ -6,7 +6,7 @@ import org.openqa.selenium.support.Color;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import pageUIs.liveTechPD.BasePageUI;
+import pageUIs.BasePageUI;
 
 import java.time.Duration;
 import java.util.List;
@@ -122,7 +122,7 @@ public class BasePage {
     }
 
     protected List<WebElement> getListElement(WebDriver driver, String locator) {
-        return  driver.findElements(getByLocator(locator));
+        return  driver.findElements(getByXpath(locator));
     }
 
     protected List<WebElement> getListElement(WebDriver driver, String locator, String... restParameter) {
@@ -206,6 +206,10 @@ public class BasePage {
                 break;
             }
         }
+    }
+
+    public String getElementDOMProperty(WebDriver driver, String locator, String propertyName) {
+        return getElement(driver, locator).getAttribute(propertyName);
     }
 
     public String getElementAttribute(WebDriver driver, String locator, String attributeName) {
@@ -363,7 +367,7 @@ public class BasePage {
 
     // Wait
     public void waitForElementVisible(WebDriver driver, String locator) {
-        new WebDriverWait(driver, Duration.ofSeconds(GlobalConstants.LONG_TIMEOUT)).until(ExpectedConditions.visibilityOfElementLocated(getByLocator(locator)));
+        new WebDriverWait(driver, Duration.ofSeconds(GlobalConstants.LONG_TIMEOUT)).until(ExpectedConditions.visibilityOfElementLocated(getByXpath(locator)));
     }
 
     public void waitForElementVisible(WebDriver driver, String locator, String... restParameter) {
@@ -381,7 +385,7 @@ public class BasePage {
     }
 
     public void waitForElementClickable(WebDriver driver, String locator) {
-        new WebDriverWait(driver, Duration.ofSeconds(GlobalConstants.LONG_TIMEOUT)).until(ExpectedConditions.elementToBeClickable(getByLocator(locator)));
+        new WebDriverWait(driver, Duration.ofSeconds(GlobalConstants.LONG_TIMEOUT)).until(ExpectedConditions.elementToBeClickable(getByXpath(locator)));
     }
 
     public void waitForElementClickable(WebDriver driver, String locator, String... restParameter) {
@@ -391,6 +395,11 @@ public class BasePage {
 
     public void waitForElementInvisible(WebDriver driver, String locator) {
         new WebDriverWait(driver, Duration.ofSeconds(GlobalConstants.LONG_TIMEOUT)).until(ExpectedConditions.invisibilityOfElementLocated(getByLocator(locator)));
+    }
+
+    public boolean waitForListElementInvisible(WebDriver driver, String locator) {
+        return new WebDriverWait(driver, Duration.ofSeconds(GlobalConstants.LONG_TIMEOUT)).
+                until(ExpectedConditions.invisibilityOfAllElements(getListElement(driver, locator)));
     }
 
     public void waitForElementInvisible(WebDriver driver, String locator, String... restParameter) {
@@ -406,20 +415,24 @@ public class BasePage {
         }
     }
 
+    public boolean isLoadingSpinnerInvisible (WebDriver driver) {
+        return waitForListElementInvisible(driver, BasePageUI.SPINNER_LOADING);
+    }
+
 
     // Upload file method
-    public void uploadMultipleFiles(WebDriver driver, String... fileNames) {
-        String filePath = GlobalConstants.UPLOAD_PATH;
-
-        String fullFileName = "";
-
-        for (String file : fileNames) {
-            fullFileName += filePath + file + "\n";
-        }
-        fullFileName = fullFileName.trim();
-
-        getElement(driver, BasePageUI.UPLOAD_FILE_TYPE).sendKeys(fullFileName);
-    }
+//    public void uploadMultipleFiles(WebDriver driver, String... fileNames) {
+//        String filePath = GlobalConstants.UPLOAD_PATH;
+//
+//        String fullFileName = "";
+//
+//        for (String file : fileNames) {
+//            fullFileName += filePath + file + "\n";
+//        }
+//        fullFileName = fullFileName.trim();
+//
+//        getElement(driver, BasePageUI.UPLOAD_FILE_TYPE).sendKeys(fullFileName);
+//    }
 
     // Khởi tạo admin site từ user, nhưng bản chất chỉ là get cái url để dùng nên dùng lái hàm openPageURL luôn ko cần define hàm mới như này
 //    public void openAdminSite(WebDriver driver, String adminUrlValue) {

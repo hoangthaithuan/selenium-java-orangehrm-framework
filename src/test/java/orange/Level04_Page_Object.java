@@ -19,42 +19,53 @@ public class Level04_Page_Object extends BaseTest {
         basePage = BasePage.getBasePage();
         driver = getBrowserDriver(appUrl, browserName);
 
-        loginPage = new LoginPO();
+        loginPage = new LoginPO(driver);
+
+        adminUsername = "Admin";
+        adminPassword = "admin123";
+        employeeFirstName = "Ronnie";
+        employeeLastName = "Hoang";
     }
 
     @Test
     public void Employee_01_CreateNewEmployee() {
         // Action Login Page
-        loginPage.enterToUsernameTextbox("Admin");
-        loginPage.enterToPasswordTextbox("admin123");
+        loginPage.enterToUsernameTextbox(adminUsername);
+        loginPage.enterToPasswordTextbox(adminPassword);
         loginPage.clickToLoginButton();
 
         // Action Dashboard Page
-        dashboardPage = new DashboardO();
+        dashboardPage = new DashboardPO(driver);
+        Assert.assertTrue(dashboardPage.isLoadingSpinnerInvisible(driver));
         dashboardPage.clickToPIMModule();
 
         // Action EmployeeList Page
-        employeeListPage = new EmployeeListPO();
+        employeeListPage = new EmployeeListPO(driver);
+        Assert.assertTrue(employeeListPage.isLoadingSpinnerInvisible(driver));
         employeeListPage.clickToAddEmployeeTab();
 
         // Action Add Page
-        addEmployeePage = new AddEmployeePO();
-        addEmployeePage.enterToFirstNameTextbox("");
-        addEmployeePage.enterToLastNameTextbox("");
+        addEmployeePage = new AddEmployeePO(driver);
+        Assert.assertTrue(addEmployeePage.isLoadingSpinnerInvisible(driver));
+
+        addEmployeePage.enterToFirstNameTextbox(employeeFirstName);
+        addEmployeePage.enterToLastNameTextbox(employeeLastName);
         employeeID = addEmployeePage.getEmployeeID();
         addEmployeePage.clickToSaveButton();
+        Assert.assertTrue(addEmployeePage.isLoadingSpinnerInvisible(driver));
 
-        personalDetailPage = new PersonalDetailPO();
-        Assert.assertEquals(personalDetailPage.getFirstNameValue(), "");
-        Assert.assertEquals(personalDetailPage.getMiddleNameValue(), "");
-        Assert.assertEquals(personalDetailPage.getLastNameValue(), "");
+        personalDetailPage = new PersonalDetailPO(driver);
+        Assert.assertTrue(personalDetailPage.isLoadingSpinnerInvisible(driver));
+
+        Assert.assertEquals(personalDetailPage.getFirstNameValue(), employeeFirstName);
+        Assert.assertEquals(personalDetailPage.getLastNameValue(), employeeLastName);
         Assert.assertEquals(personalDetailPage.getEmployeeIDValue(), employeeID);
     }
 
-    @Test
-    public void Employee_02_EditEmployee() {
-
-    }
+//    @Test
+//    public void Employee_02_EditEmployee() {
+//
+//    }
 
     @AfterClass
     public void afterClass() {
@@ -65,10 +76,10 @@ public class Level04_Page_Object extends BaseTest {
     private BasePage basePage;
     private String appUrl;
     private LoginPO loginPage;
-    private DashboardO dashboardPage;
+    private DashboardPO dashboardPage;
     private EmployeeListPO employeeListPage;
     private AddEmployeePO addEmployeePage;
     private PersonalDetailPO personalDetailPage;
-    private String employeeID;
+    private String employeeID, adminUsername, adminPassword, employeeFirstName, employeeLastName;
 
 }
