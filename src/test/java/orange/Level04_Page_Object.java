@@ -25,6 +25,8 @@ public class Level04_Page_Object extends BaseTest {
         adminPassword = "admin123";
         employeeFirstName = "Ronnie";
         employeeLastName = "Hoang";
+        newFirstName = "Trent";
+        newLastName = "Alex";
     }
 
     @Test
@@ -60,16 +62,45 @@ public class Level04_Page_Object extends BaseTest {
         Assert.assertEquals(personalDetailPage.getFirstNameValue(), employeeFirstName);
         Assert.assertEquals(personalDetailPage.getLastNameValue(), employeeLastName);
         Assert.assertEquals(personalDetailPage.getEmployeeIDValue(), employeeID);
+
+        // log out
+        personalDetailPage.clickToAccountButton();
+        personalDetailPage.clickToLogoutButton();
+        Assert.assertTrue(personalDetailPage.isLoadingSpinnerInvisible(driver));
     }
 
-//    @Test
-//    public void Employee_02_EditEmployee() {
-//
-//    }
+    @Test
+    public void Employee_02_EditEmployee() {
+        // sau khi logout, trang về lại page login
+        loginPage = new LoginPO(driver);
+        loginPage.enterToUsernameTextbox(adminUsername);
+        loginPage.enterToPasswordTextbox(adminPassword);
+        loginPage.clickToLoginButton();
+        // vào dashboard tương tự trên
+        dashboardPage = new DashboardPO(driver);
+        Assert.assertTrue(dashboardPage.isLoadingSpinnerInvisible(driver));
+        dashboardPage.clickToPIMModule();
+
+        // Action EmployeeList Page
+        employeeListPage = new EmployeeListPO(driver);
+        Assert.assertTrue(employeeListPage.isLoadingSpinnerInvisible(driver));
+        employeeListPage.clickToEditButton();
+        personalDetailPage = new PersonalDetailPO(driver);
+        Assert.assertTrue(employeeListPage.isLoadingSpinnerInvisible(driver));
+        personalDetailPage.changeEmployeeFirstName(newFirstName);
+        personalDetailPage.changeEmployeeLastName(newLastName);
+        personalDetailPage.clickToSaveButton();
+
+        Assert.assertTrue(employeeListPage.isLoadingSpinnerInvisible(driver));
+
+        Assert.assertEquals(personalDetailPage.getFirstNameValue(), newFirstName);
+        Assert.assertEquals(personalDetailPage.getLastNameValue(), newLastName);
+
+    }
 
     @AfterClass
     public void afterClass() {
-        driver.quit();
+        closeBrowser();
     }
 
     private WebDriver driver;
@@ -80,6 +111,6 @@ public class Level04_Page_Object extends BaseTest {
     private EmployeeListPO employeeListPage;
     private AddEmployeePO addEmployeePage;
     private PersonalDetailPO personalDetailPage;
-    private String employeeID, adminUsername, adminPassword, employeeFirstName, employeeLastName;
+    private String employeeID, adminUsername, adminPassword, employeeFirstName, employeeLastName, newFirstName, newLastName;
 
 }

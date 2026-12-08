@@ -167,6 +167,15 @@ public class BasePage {
         getElement(driver,castParameter(locator, restParameter)).click();
     }
 
+    public void replaceElementValue(WebDriver driver, String locator, String newValue) {
+        WebElement element = getElement(driver, locator);
+
+        element.click();
+        element.sendKeys(Keys.chord(Keys.CONTROL, "a"));
+        element.sendKeys(Keys.BACK_SPACE);
+        element.sendKeys(newValue);
+    }
+
     public void sendKeyToElement(WebDriver driver, String locator, String valueToSendkey) {
         getElement(driver, locator).sendKeys(valueToSendkey);
     }

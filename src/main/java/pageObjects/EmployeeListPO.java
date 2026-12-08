@@ -15,4 +15,9 @@ public class EmployeeListPO extends BasePage {
         waitForElementClickable(driver, EmployeeListPageUI.ADD_EMPLOYEE_BUTTON);
         clickToElement(driver, EmployeeListPageUI.ADD_EMPLOYEE_BUTTON);
     }
+
+    public void clickToEditButton() {
+        waitForElementClickable(driver, EmployeeListPageUI.EDIT_EMPLOYEE_BUTTON);
+        clickToElement(driver, EmployeeListPageUI.EDIT_EMPLOYEE_BUTTON);
+    }
 }
